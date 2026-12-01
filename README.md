@@ -124,7 +124,7 @@ React formu  ->  POST /api/assess  ->  7 doğrulayıcı paralel  ->  akan rapor
 | Yapay zekâ analizi | OpenAI uyumlu REST API (uç nokta ve model yapılandırılabilir) |
 | Web tarama | Axios, Cheerio |
 | Çeviri | react-i18next |
-| Test | Vitest, Supertest |
+| Test | Vitest, Supertest, Playwright |
 | Dağıtım | Render.com (ücretsiz plan, Frankfurt) |
 
 ### Diller
@@ -208,7 +208,19 @@ cd frontend && npm run typecheck && npm test
 Testler şunları kapsar: doğrulayıcılar (yapay zekâ istemcisi ve tarayıcı taklit edilmiş olarak),
 retry ve önbellek yardımcıları, SSRF izin ve engelleme listesi, `/api/assess` uç noktasının hem JSON
 hem SSE yanıt yolları ve iki dilin çeviri anahtarlarının birebir aynı olduğunu doğrulayan bir kontrol.
-CI, her push ve pull request'te iki paketi de çalıştırır.
+
+Uçtan uca testler (Playwright) 8 adımlı formu gerçek tarayıcıda doldurur, değerlendirmeyi başlatır ve
+akışla gelen ilerleme listesini ve raporu denetler. Arka yüz üretim derlemesiyle çalışır; dergi
+sayfaları ve issn.org yanıtları `backend/tests/fixtures/dergipark/` fikstürlerinden gelir, yapay
+zekâ API'si yerine yerel bir taklit sunucu yanıt verir. Hiçbir dış adrese istek gitmez.
+
+```bash
+npm run build                                   # kök dizinde, bir kez
+cd e2e && npm ci && npx playwright install chromium
+npm test
+```
+
+CI, her push ve pull request'te üç paketi de çalıştırır.
 
 ### Lisans
 
@@ -318,7 +330,7 @@ React form  ->  POST /api/assess  ->  7 validators in parallel  ->  streamed rep
 | AI analysis | OpenAI-compatible REST API (configurable endpoint and model) |
 | Web scraping | Axios, Cheerio |
 | i18n | react-i18next |
-| Testing | Vitest, Supertest |
+| Testing | Vitest, Supertest, Playwright |
 | Deploy | Render.com (free tier, Frankfurt) |
 
 ### Languages
@@ -400,7 +412,20 @@ cd frontend && npm run typecheck && npm test
 
 Coverage includes the validators (with the AI client and scraper mocked), retry and cache utilities,
 the SSRF allow and block list, both response paths of `/api/assess`, and a guard that keeps the
-English and Turkish translation keys identical. CI runs both suites on every push and pull request.
+English and Turkish translation keys identical.
+
+End-to-end tests (Playwright) fill in the 8-step form in a real browser, start an assessment and
+check the streamed progress list and the report. The backend runs from the production build. Journal
+pages and issn.org answers come from the fixtures in `backend/tests/fixtures/dergipark/`, and a local
+stub stands in for the AI API, so no request leaves the machine.
+
+```bash
+npm run build                                   # in the repository root, once
+cd e2e && npm ci && npx playwright install chromium
+npm test
+```
+
+CI runs all three suites on every push and pull request.
 
 ### License
 

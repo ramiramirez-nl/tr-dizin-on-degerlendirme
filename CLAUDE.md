@@ -265,8 +265,8 @@ Keep files under 400 lines. Current structure:
 - `frontend/src/i18n/keys.test.ts` guards translation key parity between `en` and `tr`
 - Regression fixtures: raw pages of journals whose reports were disputed live in `backend/tests/fixtures/dergipark/` (see its README). `backend/tests/fixtures.test.ts` checks, without AI, that the passages sent to the AI still contain the proving sentences. Cases whose file is missing are skipped
 - Live golden set: `cd backend && npm run eval:live` runs the real validators (real scraping and AI) on the cases in `backend/eval/*.json` and compares verdicts. It costs AI calls and needs network access to the journal sites, so it runs by hand before changes to the scraper, passage selection or AI prompts, not in CI
-- E2E tests are not implemented yet (Playwright would be the natural choice)
-- `npm run typecheck && npm test` in both `backend/` and `frontend/`. CI runs both on push and pull request (`.github/workflows/ci.yml`).
+- E2E tests (Playwright) live in `e2e/`. They drive the production build (`npm run build` in the root first) through the 8 steps, the streamed progress list and the report, in Turkish and English. `e2e/stubs/server.mjs` starts two stand-ins: a fixture proxy that answers every scrape and ISSN request from `backend/tests/fixtures/dergipark/` (the backend runs with `HTTP(S)_PROXY` pointing at it, unknown URLs get a 404), and an OpenAI-compatible AI stub. A `?e2e-slow` query on a URL delays its answer, so a test can see sections arrive one by one. Run with `cd e2e && npm test`
+- `npm run typecheck && npm test` in `backend/`, `frontend/` and `e2e/`. CI runs all three on push and pull request (`.github/workflows/ci.yml`); the e2e job uploads the Playwright report when it fails.
 
 ## Performance Notes
 
