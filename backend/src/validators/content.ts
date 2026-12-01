@@ -113,12 +113,12 @@ function specialIssueItems(
       status: within ? 'pass' : 'fail',
       message: within
         ? pick(language, {
-            tr: `Son yılda ${special} özel sayı yayımlanmış; izin verilen en fazla sayı ${allowedShown}. (K 18.3)`,
-            en: `${special} special issue(s) last year; the allowed maximum is ${allowedShown}. (K 18.3)`,
+            tr: `Son yılda ${special} özel sayı yayımlanmış; izin verilen en fazla sayı ${allowedShown}. (K 18.3, GH 6)`,
+            en: `${special} special issue(s) last year; the allowed maximum is ${allowedShown}. (K 18.3, GH 6)`,
           })
         : pick(language, {
-            tr: `Son yılda ${special} özel sayı yayımlanmış; toplam sayı sayısının üçte birini (en fazla ${allowedShown}) aşıyor. (K 18.3)`,
-            en: `${special} special issue(s) last year exceeds one third of the issues (maximum ${allowedShown}). (K 18.3)`,
+            tr: `Son yılda ${special} özel sayı yayımlanmış; toplam sayı sayısının üçte birini (en fazla ${allowedShown}) aşıyor. (K 18.3, GH 6)`,
+            en: `${special} special issue(s) last year exceeds one third of the issues (maximum ${allowedShown}). (K 18.3, GH 6)`,
           }),
       suggestion: within
         ? ''
@@ -137,21 +137,41 @@ function specialIssueItems(
         severity: 'fail',
         language,
         pass: {
-          tr: 'Özel sayılar ayrı sayfa numaralandırmasıyla yayımlanıyor. (K 18.2)',
-          en: 'Special issues are paginated separately. (K 18.2)',
+          tr: 'Özel sayılar ayrı sayfa numaralandırmasıyla yayımlanıyor. (K 18.2, GH 6)',
+          en: 'Special issues are paginated separately. (K 18.2, GH 6)',
         },
         fail: {
-          tr: 'Özel sayıların ayrı sayfa numaralandırmasıyla yayımlandığı beyan edilmedi. (K 18.2)',
-          en: 'It was not declared that special issues are paginated separately. (K 18.2)',
+          tr: 'Özel sayıların ayrı sayfa numaralandırmasıyla yayımlandığı beyan edilmedi. (K 18.2, GH 6)',
+          en: 'It was not declared that special issues are paginated separately. (K 18.2, GH 6)',
         },
         suggestion: {
           tr: 'Özel sayılara, normal sayılardan bağımsız sayfa numarası verin.',
           en: 'Give special issues their own page numbering, independent of regular issues.',
         },
+      }),
+      declaration({
+        section: SECTION,
+        field: 'specialIssuesFollowPolicies',
+        ok: data.specialIssuesFollowPolicies,
+        severity: 'warning',
+        language,
+        pass: {
+          tr: 'Özel sayılar editörün sorumluluğunda ve derginin yazım kuralları ile politikalarına uygun hazırlanıyor. (GH 7)',
+          en: 'Special issues are the editor’s responsibility and follow the journal’s author guidelines and policies. (GH 7)',
+        },
+        fail: {
+          tr: 'Özel sayıların derginin yazım kuralları ve politikalarına uygun hazırlandığı beyan edilmedi. (GH 7)',
+          en: 'It was not declared that special issues follow the journal’s author guidelines and policies. (GH 7)',
+        },
+        suggestion: {
+          tr: 'Konuk editör olsa da özel sayıların sorumluluğu dergi editöründedir; hakemlik, etik ve yazım kurallarını bu sayılarda da aynen uygulayın.',
+          en: 'Even with guest editors, the journal editor is responsible for special issues; apply the same review, ethics and formatting rules to them.',
+        },
       })
     );
   } else {
-    items.push(notApplicable('specialIssuesSeparatePaging', 'K 18.2', language));
+    items.push(notApplicable('specialIssuesSeparatePaging', 'K 18.2, GH 6', language));
+    items.push(notApplicable('specialIssuesFollowPolicies', 'GH 7', language));
   }
   return items;
 }
@@ -181,6 +201,25 @@ export async function validateContent(
       suggestion: {
         tr: 'Sayıları ilan ettiğiniz yayın dönemi içinde yayımlayın; gecikme olan sayıları yayın planına uygun hâle getirin.',
         en: 'Publish issues within the announced schedule and bring delayed issues back in line with it.',
+      },
+    }),
+    declaration({
+      section: SECTION,
+      field: 'periodAndMonthsUnchanged',
+      ok: data.periodAndMonthsUnchanged,
+      severity: 'warning',
+      language,
+      pass: {
+        tr: 'Yıl/cilt içinde yayın periyodu ve yayın ayları değiştirilmiyor. (GH 1)',
+        en: 'The publication frequency and months are not changed within a year/volume. (GH 1)',
+      },
+      fail: {
+        tr: 'Yıl/cilt içinde yayın periyodunun ve yayın aylarının değiştirilmediği beyan edilmedi. (GH 1)',
+        en: 'It was not declared that the publication frequency and months stay the same within a year/volume. (GH 1)',
+      },
+      suggestion: {
+        tr: 'Periyot veya yayın ayı değişikliğine yeni yıl/cilt başlamadan karar verin ve bunu önceden web sayfasında duyurun.',
+        en: 'Decide on any change of frequency or publication months before the new year/volume starts and announce it on the website in advance.',
       },
     }),
     ...ratioItems(data, language, area),
@@ -301,5 +340,26 @@ export async function validateContent(
           en: 'Choose one of DergiPark, manual entry into TR Dizin, or XML submission.',
         }),
   });
+  results.push(
+    declaration({
+      section: SECTION,
+      field: 'updatesOdisOnChange',
+      ok: data.updatesOdisOnChange,
+      severity: 'warning',
+      language,
+      pass: {
+        tr: 'Başvuru bilgileri değişirse ODİS’te güncelleneceği beyan edildi. (GH 3)',
+        en: 'It was declared that changed application details will be updated in ODİS. (GH 3)',
+      },
+      fail: {
+        tr: 'Başvuru bilgileri değiştiğinde ODİS’te güncelleneceği beyan edilmedi. (GH 3)',
+        en: 'It was not declared that changed application details will be updated in ODİS. (GH 3)',
+      },
+      suggestion: {
+        tr: 'Editör, iletişim, URL veya yayın aralığı gibi başvuru bilgileri değiştiğinde ODİS kaydını en kısa sürede güncelleyin.',
+        en: 'Update the ODİS record promptly whenever application details such as the editor, contact details, URLs or frequency change.',
+      },
+    })
+  );
   return results;
 }

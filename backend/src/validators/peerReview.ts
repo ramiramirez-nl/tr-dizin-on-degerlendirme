@@ -1,9 +1,80 @@
 import type { PeerReviewData, ValidationContext } from '../types/formData';
 import type { ReportItem } from '../types/report';
-import { checkUrl, declaration } from './shared';
+import { checkUrl, declaration, pick } from './shared';
 import { KEYWORDS } from './keywords';
 
 const SECTION = 'Peer Review';
+
+/**
+ * Review files TR Dizin requests for one issue (K 16): 15% of the articles in
+ * the issue, never fewer than 2. The criterion does not say how a fraction is
+ * rounded; rounding up is an assumption (the safe side for the editor).
+ */
+export function requiredReviewFiles(articles: number): number {
+  return Math.max(2, Math.ceil(articles * 0.15));
+}
+
+function reviewFileItems(data: PeerReviewData, language?: string): ReportItem[] {
+  const articles = Number(data.articlesInLatestIssue) || 0;
+  const ready = Number(data.reviewFilesReady) || 0;
+  const rejected = declaration({
+    section: SECTION,
+    field: 'hasRejectedArticleReport',
+    ok: data.hasRejectedArticleReport,
+    severity: 'fail',
+    language,
+    pass: {
+      tr: 'İlk sayı döneminden reddedilmiş bir makalenin hakem raporu sunulabiliyor. (K 16)',
+      en: 'The review report of a rejected article from the first issue can be supplied. (K 16)',
+    },
+    fail: {
+      tr: 'İlk sayı döneminden reddedilmiş bir makalenin hakem raporunun sunulabildiği beyan edilmedi. (K 16)',
+      en: 'It was not declared that the review report of a rejected article from the first issue can be supplied. (K 16)',
+    },
+    suggestion: {
+      tr: 'TR Dizin, ilk sayıdan bir adet ret makale hakem raporu da ister. Reddedilen makalelerin hakem süreçlerini de saklayın.',
+      en: 'TR Dizin also requests one review report of a rejected article from the first issue. Keep the review records of rejected articles as well.',
+    },
+  });
+  if (articles === 0) {
+    return [
+      {
+        section: SECTION,
+        field: 'reviewFilesReady',
+        status: 'warning',
+        message: pick(language, {
+          tr: 'Son sayıdaki makale sayısı girilmediği için istenecek hakem dosyası sayısı hesaplanamadı. (K 16)',
+          en: 'The number of articles in the latest issue was not entered, so the number of review files requested could not be calculated. (K 16)',
+        }),
+        suggestion: pick(language, {
+          tr: 'Son sayıdaki makale sayısını ve bu sayı için hazır hakem dosyası sayısını girin.',
+          en: 'Enter the number of articles in the latest issue and how many review files are ready for it.',
+        }),
+      },
+      rejected,
+    ];
+  }
+  const required = requiredReviewFiles(articles);
+  const ok = ready >= required;
+  return [
+    {
+      section: SECTION,
+      field: 'reviewFilesReady',
+      status: ok ? 'pass' : 'fail',
+      message: pick(language, {
+        tr: `Son sayıda ${articles} makale var; TR Dizin bu sayı için ${required} hakem dosyası ister (%15, en az 2), hazır olan ${ready}. (K 16)`,
+        en: `The latest issue has ${articles} articles; TR Dizin requests ${required} review files for it (15%, at least 2), and ${ready} are ready. (K 16)`,
+      }),
+      suggestion: ok
+        ? ''
+        : pick(language, {
+            tr: `En az ${required} makale için hakem sürecinin tamamını (ilk hal, hakem görüşleri, düzeltmeler, hakem adları, kurumları ve tarihleri) birer PDF'te toplayın.`,
+            en: `Compile the whole review process (original submission, reviewer reports, revisions, reviewer names, institutions and dates) into one PDF for each of at least ${required} articles.`,
+          }),
+    },
+    rejected,
+  ];
+}
 
 export async function validatePeerReview(
   data: PeerReviewData,
@@ -139,6 +210,7 @@ export async function validatePeerReview(
         en: 'Organise records so that the original submission, both reports, revisions, reviewer names and dates can be compiled in one PDF.',
       },
     }),
+    ...reviewFileItems(data, language),
     declaration({
       section: SECTION,
       field: 'screensPlagiarism',

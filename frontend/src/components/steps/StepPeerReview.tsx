@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { FormData } from '../../types/form.types';
 import { LinkField } from '../LinkField';
 import { CheckboxField } from '../CheckboxField';
-import { StepHeading } from '../FormControls';
+import { NumberField, StepHeading } from '../FormControls';
 import { URL_PATTERN } from '../../utils/validation';
 
 export function StepPeerReview() {
@@ -30,6 +30,19 @@ export function StepPeerReview() {
       <CheckboxField name="peerReview.reportsKeptFiveYears" />
       <CheckboxField name="peerReview.reportsShowScientificEvaluation" />
       <CheckboxField name="peerReview.canUploadReviewReportsPdf" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <NumberField
+          name="peerReview.articlesInLatestIssue"
+          label={t('step.peerReview.articlesInLatestIssue')}
+          hint={t('step.peerReview.articlesInLatestIssueHint')}
+        />
+        <NumberField
+          name="peerReview.reviewFilesReady"
+          label={t('step.peerReview.reviewFilesReady')}
+          hint={t('step.peerReview.reviewFilesReadyHint')}
+        />
+      </div>
+      <CheckboxField name="peerReview.hasRejectedArticleReport" />
       <CheckboxField name="peerReview.screensPlagiarism" />
       {screensPlagiarism && (
         <LinkField

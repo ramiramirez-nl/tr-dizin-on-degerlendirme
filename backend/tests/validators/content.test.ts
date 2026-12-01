@@ -14,6 +14,9 @@ const good: ContentData = {
   combinedIssuesLast3Years: 0,
   specialIssuesLastYear: 0,
   specialIssuesSeparatePaging: false,
+  specialIssuesFollowPolicies: false,
+  periodAndMonthsUnchanged: true,
+  updatesOdisOnChange: true,
   onlyReviewOrCaseReportStated: false,
   metadataSubmissionMethod: 'dergipark',
 };
@@ -26,6 +29,32 @@ describe('validateContent', () => {
     const items = await run(good, 'tr');
     expect(items.every((i) => i.status === 'pass' && i.section === 'Content')).toBe(true);
     expect(byField(items, 'researchArticleMinimum')).toBeUndefined();
+  });
+
+  it.each([
+    ['periodAndMonthsUnchanged', 'Genel Husus 1'],
+    ['updatesOdisOnChange', 'Genel Husus 3'],
+  ] as const)('warns when %s is not declared', async (field, ref) => {
+    const item = byField(await run({ ...good, [field]: false }, 'tr'), field);
+    expect(item.status).toBe('warning');
+    expect(item.message).toContain(`(${ref})`);
+  });
+
+  it('asks for the special-issue policy declaration only when special issues exist (GH 7)', async () => {
+    expect(byField(await run(good), 'specialIssuesFollowPolicies').status).toBe('pass');
+    const missing = byField(
+      await run({ ...good, specialIssuesLastYear: 1, specialIssuesSeparatePaging: true }, 'en'),
+      'specialIssuesFollowPolicies'
+    );
+    expect(missing.status).toBe('warning');
+    expect(missing.message).toContain('(General Point 7)');
+    const declared = await run({ ...good, specialIssuesLastYear: 1, specialIssuesSeparatePaging: true, specialIssuesFollowPolicies: true });
+    expect(byField(declared, 'specialIssuesFollowPolicies').status).toBe('pass');
+  });
+
+  it('cites GH 6 next to the special-issue criteria', async () => {
+    const item = byField(await run({ ...good, specialIssuesLastYear: 1 }, 'tr'), 'specialIssuesLastYear');
+    expect(item.message).toContain('(Kriter 18.3, Genel Husus 6)');
   });
 
   it('fails when the journal does not publish on time', async () => {

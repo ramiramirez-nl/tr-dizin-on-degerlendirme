@@ -183,7 +183,7 @@ The frontend has no secrets. All API calls go through the backend.
 ### 5. ISSN Verification
 - **issnClient.ts** calls portal.issn.org and parses the HTML `<title>`
 - Returns the registered title, validity, and whether the lookup itself failed (as opposed to a confirmed invalid ISSN)
-- Used in the **identity** validator for ÖK 3 to 5 (ISSN present, registered, title match)
+- Used in the **identity** validator for ÖK 3 to 5 (ISSN present, registered, title match, record country)
 - The TR Dizin requirement that the ISSN come from the Ministry of Culture ISSN Office is not queried. The report suggestion points the editor to that office.
 
 ### 6. Internationalization (i18n)
@@ -278,10 +278,10 @@ Keep files under 400 lines. Current structure:
 ## Known Limitations & Future Work
 
 - Many criteria are self-declared and cannot be verified: publication timeliness and ODİS uploads (K 1), journal information completeness, reviewer and board data, and the copyable-PDF rule
-- Criteria GH 1, 3, 6, 7 and 12 are not checked directly
+- GH 1, 3 and 7 are self-declarations (warnings). GH 6 is cited next to the K 18 special-issue checks. GH 12 (periodic re-evaluation) is informational and has no check
 - Quality judgements that a human reviewer scores (article content quality, foreign language quality, review report quality, reviewer expertise) are not checked
-- The ISSN Office record of the Ministry of Culture is not queried. ISSN checks use portal.issn.org only.
-- Review report PDFs (K 16) and the content of issue PDFs cannot be inspected
+- The ISSN Office record of the Ministry of Culture is not queried (no public lookup). For ÖK 4, `parseIssnCountry()` reads the country of the portal.issn.org record as a proxy: Turkey is a `pass`, another country a `warning`, and no country shown adds no item. The parser was written without a live issn.org page, so confirm it against a real record
+- The content of review report PDFs (K 16) and issue PDFs is not inspected. K 16 checks the number of review files: `requiredReviewFiles()` asks for 15% of the latest issue's articles, at least 2, rounded up (the rounding is an assumption), plus one rejected-article report
 - AI content analysis is best-effort and may miss statements or malformed pages
 - `docs/tr-dizin-kriterleri.md` is a snapshot from 2026-10-28. Criteria may change.
 - No draft saving beyond the browser (localStorage autosave only, no server-side persistence)

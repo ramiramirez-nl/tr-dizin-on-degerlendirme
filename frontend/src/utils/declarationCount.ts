@@ -20,7 +20,7 @@ export function hiddenDeclarations(data: Partial<FormData>): Record<string, stri
     articleFormat: ['publishesNonLatinScript', ...(data.articleFormat?.publishesNonLatinScript ? [] : ['latinScriptForNonLatin'])],
     content: [
       ...(singleType ? [] : ['onlyReviewOrCaseReportStated']),
-      ...((Number(data.content?.specialIssuesLastYear) || 0) > 0 ? [] : ['specialIssuesSeparatePaging']),
+      ...((Number(data.content?.specialIssuesLastYear) || 0) > 0 ? [] : ['specialIssuesSeparatePaging', 'specialIssuesFollowPolicies']),
     ],
   };
 }
