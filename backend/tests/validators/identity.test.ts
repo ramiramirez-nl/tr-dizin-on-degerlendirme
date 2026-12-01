@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../src/scraper/pageScraper', () => ({ scrapeUrl: vi.fn() }));
-vi.mock('../../src/issn/issnClient', () => ({ lookupIssn: vi.fn() }));
+vi.mock('../../src/issn/issnClient', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../src/issn/issnClient')>()),
+  lookupIssn: vi.fn(),
+}));
 vi.mock('../../src/ai/aiClient', () => ({ analyzePageContent: vi.fn() }));
 
 import { scrapeUrl } from '../../src/scraper/pageScraper';
@@ -62,6 +65,21 @@ describe('validateIdentity', () => {
   it('treats a homepage timeout as a warning', async () => {
     scrape.mockResolvedValue({ accessible: false, text: '', links: [], statusCode: 0, errorType: 'timeout' });
     expect(byField(await run(base), 'homepageUrl').status).toBe('warning');
+  });
+
+  it('passes the ISSN office check for a Turkish record and warns for another country (ÖK 4)', async () => {
+    issn.mockResolvedValue({ valid: true, registeredTitle: 'Test Dergisi', issn: '1234-5678', country: 'Turkey' });
+    const tr = byField(await run(base, 'tr'), 'issnCountry');
+    expect(tr.status).toBe('pass');
+    expect(tr.message).toContain('(Ön Koşul 4)');
+    issn.mockResolvedValue({ valid: true, registeredTitle: 'Test Dergisi', issn: '1234-5678', country: 'Germany' });
+    const de = byField(await run(base, 'en'), 'issnCountry');
+    expect(de.status).toBe('warning');
+    expect(de.suggestion).toContain('Ministry of Culture');
+  });
+
+  it('adds no ISSN office item when the record shows no country', async () => {
+    expect(byField(await run(base), 'issnCountry')).toBeUndefined();
   });
 
   it('fails when no ISSN is provided', async () => {

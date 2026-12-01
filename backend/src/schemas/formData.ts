@@ -58,6 +58,9 @@ const peerReviewSchema = z.object({
   reportsKeptFiveYears: triStateBool,
   reportsShowScientificEvaluation: triStateBool,
   canUploadReviewReportsPdf: triStateBool,
+  articlesInLatestIssue: count,
+  reviewFilesReady: count,
+  hasRejectedArticleReport: triStateBool,
   screensPlagiarism: triStateBool,
   plagiarismPolicyUrl: urlField,
 });
@@ -105,6 +108,9 @@ const contentSchema = z.object({
   combinedIssuesLast3Years: count,
   specialIssuesLastYear: count,
   specialIssuesSeparatePaging: triStateBool,
+  specialIssuesFollowPolicies: triStateBool,
+  periodAndMonthsUnchanged: triStateBool,
+  updatesOdisOnChange: triStateBool,
   onlyReviewOrCaseReportStated: triStateBool,
   metadataSubmissionMethod: z.enum(['dergipark', 'trdizin_manual', 'trdizin_xml', '']).default(''),
 });

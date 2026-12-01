@@ -1,6 +1,6 @@
 import { scrapeUrl } from '../scraper/pageScraper';
 import type { ScrapeResult } from '../scraper/pageScraper';
-import { lookupIssn } from '../issn/issnClient';
+import { isTurkey, lookupIssn } from '../issn/issnClient';
 import { analyzePageContent } from '../ai/aiClient';
 import type { IdentityData, ValidationContext } from '../types/formData';
 import type { ReportItem } from '../types/report';
@@ -202,6 +202,29 @@ async function issnItems(data: IdentityData, language?: string): Promise<ReportI
             }),
     },
   ];
+  if (lookup.valid && lookup.country) {
+    const turkish = isTurkey(lookup.country);
+    items.push({
+      section: SECTION,
+      field: 'issnCountry',
+      status: turkish ? 'pass' : 'warning',
+      message: turkish
+        ? pick(language, {
+            tr: `issn.org kaydında ülke “${lookup.country}” görünüyor; ISSN büyük olasılıkla Türkiye ISSN Ofisi’nden alınmış. Kültür ve Turizm Bakanlığı kaydı ayrıca sorgulanmadı. (ÖK 4)`,
+            en: `The issn.org record lists the country as "${lookup.country}", so the ISSN was most likely assigned by the Turkish ISSN Office. The Ministry of Culture and Tourism record itself was not queried. (ÖK 4)`,
+          })
+        : pick(language, {
+            tr: `issn.org kaydında ülke “${lookup.country}” görünüyor; ISSN, Türkiye ISSN Ofisi dışında bir merkezden alınmış olabilir. (ÖK 4)`,
+            en: `The issn.org record lists the country as "${lookup.country}"; the ISSN may have been assigned by a centre other than the Turkish ISSN Office. (ÖK 4)`,
+          }),
+      suggestion: turkish
+        ? ''
+        : pick(language, {
+            tr: 'TR Dizin, ISSN’in T.C. Kültür ve Turizm Bakanlığı Kütüphaneler ve Yayımlar Genel Müdürlüğü ISSN Ofisi’nden alınmasını şart koşar. Kaydı ofisle doğrulayın; gerekirse ISSN’i oradan alın.',
+            en: 'TR Dizin requires the ISSN to come from the ISSN Office of the Turkish Ministry of Culture and Tourism. Confirm the record with that office and obtain the ISSN there if needed.',
+          }),
+    });
+  }
   // issn.org often appends qualifiers such as "(Online)", so compare the
   // normalised titles in both directions.
   const normalize = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

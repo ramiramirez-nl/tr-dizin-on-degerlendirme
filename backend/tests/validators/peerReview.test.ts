@@ -6,7 +6,7 @@ vi.mock('../../src/ai/aiClient', () => ({ analyzePageContent: vi.fn() }));
 import { scrapeUrl } from '../../src/scraper/pageScraper';
 import { analyzePageContent } from '../../src/ai/aiClient';
 
-import { validatePeerReview } from '../../src/validators/peerReview';
+import { requiredReviewFiles, validatePeerReview } from '../../src/validators/peerReview';
 import type { PeerReviewData } from '../../src/types/formData';
 
 const scrape = scrapeUrl as unknown as ReturnType<typeof vi.fn>;
@@ -29,6 +29,9 @@ const good: PeerReviewData = {
   reportsKeptFiveYears: true,
   reportsShowScientificEvaluation: true,
   canUploadReviewReportsPdf: true,
+  articlesInLatestIssue: 10,
+  reviewFilesReady: 2,
+  hasRejectedArticleReport: true,
   screensPlagiarism: true,
   plagiarismPolicyUrl: 'https://example.com/plagiarism',
 };
@@ -49,9 +52,40 @@ describe('validatePeerReview', () => {
     expect(byField(items, 'peerReviewProcessDetailed')).toBeUndefined();
   });
 
+  it.each([
+    [0, 2],
+    [10, 2],
+    [13, 2],
+    [14, 3],
+    [20, 3],
+    [40, 6],
+  ])('requests review files for %i articles: %i (15%%, at least 2, rounded up) (K 16)', (articles, expected) => {
+    expect(requiredReviewFiles(articles)).toBe(expected);
+  });
+
+  it('fails when fewer review files are ready than TR Dizin requests (K 16)', async () => {
+    const item = byField(await run({ ...good, articlesInLatestIssue: 20, reviewFilesReady: 2 }, 'tr'), 'reviewFilesReady');
+    expect(item.status).toBe('fail');
+    expect(item.message).toContain('3 hakem dosyası');
+    expect(item.message).toContain('(Kriter 16)');
+    const ok = byField(await run({ ...good, articlesInLatestIssue: 20, reviewFilesReady: 3 }), 'reviewFilesReady');
+    expect(ok.status).toBe('pass');
+  });
+
+  it('warns when the article count of the latest issue is missing (K 16)', async () => {
+    const item = byField(await run({ ...good, articlesInLatestIssue: 0 }, 'en'), 'reviewFilesReady');
+    expect(item.status).toBe('warning');
+    expect(item.message).toContain('(Criterion 16)');
+  });
+
+  it('fails without a rejected-article review report (K 16)', async () => {
+    const item = byField(await run({ ...good, hasRejectedArticleReport: false }), 'hasRejectedArticleReport');
+    expect(item.status).toBe('fail');
+  });
+
   it('passes everything on the happy path', async () => {
     const items = await run(good, 'tr');
-    expect(items).toHaveLength(10);
+    expect(items).toHaveLength(12);
     expect(items.every((i) => i.status === 'pass' && i.section === 'Peer Review')).toBe(true);
   });
 

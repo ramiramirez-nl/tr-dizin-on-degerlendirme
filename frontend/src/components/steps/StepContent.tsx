@@ -17,6 +17,7 @@ export function StepContent() {
     <section className="space-y-4">
       <StepHeading>{t('step.content.title')}</StepHeading>
       <CheckboxField name="content.publishesOnTime" />
+      <CheckboxField name="content.periodAndMonthsUnchanged" />
       {singleType ? (
         <CheckboxField name="content.onlyReviewOrCaseReportStated" />
       ) : (
@@ -47,7 +48,12 @@ export function StepContent() {
           hint={t('step.content.specialIssuesLastYearHint')}
         />
       </div>
-      {specialIssues > 0 && <CheckboxField name="content.specialIssuesSeparatePaging" />}
+      {specialIssues > 0 && (
+        <>
+          <CheckboxField name="content.specialIssuesSeparatePaging" />
+          <CheckboxField name="content.specialIssuesFollowPolicies" />
+        </>
+      )}
       <SelectField
         name="content.metadataSubmissionMethod"
         label={t('step.content.metadataSubmissionMethod')}
@@ -55,6 +61,7 @@ export function StepContent() {
         placeholder={t('step.content.metadataSubmissionMethodSelect')}
         options={METHODS.map((v) => ({ value: v, label: t(`option.metadataSubmissionMethod.${v}`) }))}
       />
+      <CheckboxField name="content.updatesOdisOnChange" />
     </section>
   );
 }

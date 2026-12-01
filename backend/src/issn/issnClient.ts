@@ -7,6 +7,13 @@ export interface IssnLookupResult {
   valid: boolean;
   registeredTitle: string;
   issn: string;
+  /**
+   * Country of the record ("Turkey", "Türkiye", ...) when the page shows one.
+   * ISSNs are assigned by the national centre of the publisher's country, so
+   * a Turkish record is the best public proxy for "obtained from the Ministry
+   * of Culture ISSN Office" (ÖK 4).
+   */
+  country?: string;
   /** True when issn.org could not be reached — validity is unknown, not refuted. */
   lookupFailed?: boolean;
 }
@@ -24,6 +31,37 @@ const issnCache = new TtlCache<IssnLookupResult>(24 * 60 * 60 * 1000, 500);
 
 export function clearIssnCache(): void {
   issnCache.clear();
+}
+
+/**
+ * Read the "Country" field of an issn.org record page. The page layout is
+ * not documented, so this looks for a label element first and falls back to
+ * a "Country: X" pattern in the page text. Returns undefined when neither is
+ * found, so a layout change silently disables the check instead of failing it.
+ */
+export function parseIssnCountry(html: string): string | undefined {
+  const $ = cheerio.load(html);
+  let value: string | undefined;
+  $('body *').each((_, el) => {
+    if (value) return false;
+    const node = $(el);
+    if (node.children().length > 0) return;
+    if (!/^\s*Country\s*:?\s*$/i.test(node.text())) return;
+    const next = node.next().text().trim() || node.parent().text().replace(/^\s*Country\s*:?/i, '').trim();
+    if (next) value = next;
+  });
+  if (!value) {
+    const text = $('body').text().replace(/\s+/g, ' ');
+    // Stop at the next "Label:" (one to three words) or at punctuation.
+    value = /\bCountry\s*:\s*([\p{L} .'-]{2,40}?)(?=\s+\p{Lu}\p{L}*(?:\s+\p{L}+){0,2}\s*:|\s*(?:$|[,;|]))/u.exec(text)?.[1];
+  }
+  const cleaned = value?.replace(/\s+/g, ' ').trim();
+  return cleaned && cleaned.length <= 60 ? cleaned : undefined;
+}
+
+/** True when an issn.org country value names Turkey. */
+export function isTurkey(country: string | undefined): boolean {
+  return !!country && /t[uü]rk(?:ey|iye)/i.test(country);
 }
 
 export async function lookupIssn(issn: string): Promise<IssnLookupResult> {
@@ -102,6 +140,7 @@ export async function lookupIssn(issn: string): Promise<IssnLookupResult> {
       valid: true,
       registeredTitle: cleaned,
       issn: formatted,
+      country: parseIssnCountry(html),
     });
   } catch (err) {
     if (axios.isAxiosError(err) && err.response && err.response.status < 500) {

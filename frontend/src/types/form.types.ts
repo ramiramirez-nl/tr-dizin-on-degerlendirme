@@ -53,6 +53,9 @@ export interface PeerReviewData {
   reportsKeptFiveYears: boolean; // GH4
   reportsShowScientificEvaluation: boolean; // K16
   canUploadReviewReportsPdf: boolean; // K16
+  articlesInLatestIssue: number; // K16
+  reviewFilesReady: number; // K16
+  hasRejectedArticleReport: boolean; // K16
   screensPlagiarism: boolean; // T3
   plagiarismPolicyUrl: string; // T3
 }
@@ -100,6 +103,9 @@ export interface ContentData {
   combinedIssuesLast3Years: number; // K17
   specialIssuesLastYear: number; // K18.3
   specialIssuesSeparatePaging: boolean; // K18.2
+  specialIssuesFollowPolicies: boolean; // GH7
+  periodAndMonthsUnchanged: boolean; // GH1
+  updatesOdisOnChange: boolean; // GH3
   onlyReviewOrCaseReportStated: boolean; // Derleme / Olgu sunumu dergileri 1
   metadataSubmissionMethod: MetadataSubmissionMethod | ''; // application agreement
 }

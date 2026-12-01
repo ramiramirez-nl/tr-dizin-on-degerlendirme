@@ -3,11 +3,13 @@ import axios from 'axios';
 
 vi.mock('axios');
 
-import { lookupIssn } from '../../src/issn/issnClient';
+import { clearIssnCache, isTurkey, lookupIssn, parseIssnCountry } from '../../src/issn/issnClient';
 
 describe('lookupIssn', () => {
   afterEach(() => {
-    vi.clearAllMocks();
+    // Reset queued responses and the 24-hour cache so no test sees another's data.
+    vi.resetAllMocks();
+    clearIssnCache();
   });
 
   it('returns valid true when ISSN exists at issn.org', async () => {
@@ -75,5 +77,39 @@ describe('lookupIssn', () => {
     const result = await lookupIssn('12345678');
     expect(result.issn).toBe('1234-5678');
     expect(result.valid).toBe(true);
+  });
+
+  it('returns the record country when the page shows one', async () => {
+    vi.mocked(axios.get).mockResolvedValueOnce({
+      status: 200,
+      data: '<title>ISSN 2222-3333 - Türk Dergisi (Online)</title><body><dl><dt>Country</dt><dd>Turkey</dd></dl></body>',
+    });
+    expect((await lookupIssn('2222-3333')).country).toBe('Turkey');
+  });
+});
+
+describe('parseIssnCountry', () => {
+  it('reads a label element followed by its value', () => {
+    expect(parseIssnCountry('<body><span>Country:</span><span>Türkiye</span></body>')).toBe('Türkiye');
+  });
+
+  it('falls back to a "Country: X" pattern in the text', () => {
+    expect(parseIssnCountry('<body><p>Medium: Online Country: Turkey Record status: Register</p></body>')).toBe('Turkey');
+  });
+
+  it('returns undefined when no country is shown', () => {
+    expect(parseIssnCountry('<body><p>Nothing here</p></body>')).toBeUndefined();
+  });
+});
+
+describe('isTurkey', () => {
+  it.each([
+    ['Turkey', true],
+    ['Türkiye', true],
+    ['TURKIYE', true],
+    ['Germany', false],
+    [undefined, false],
+  ])('%s → %s', (country, expected) => {
+    expect(isTurkey(country)).toBe(expected);
   });
 });
