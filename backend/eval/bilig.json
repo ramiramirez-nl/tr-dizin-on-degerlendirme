@@ -1,0 +1,51 @@
+{
+  "name": "bilig Türk Dünyası Sosyal Bilimler Dergisi, own website outside DergiPark",
+  "note": "Provisional verdicts, written on 1 December 2026 from a reading of the live pages, not yet confirmed by an eval:live run. Covers a journal on its own website (not DergiPark HTML), with print and online ISSN in the site header, a separate fee page, an author guide that names APA 7 and the similarity limit, and an ethics page whose role sections are collapsed panels. A list allows several statuses. Fields not listed are not compared.",
+  "request": {
+    "language": "tr",
+    "identity": {
+      "journalTitle": "bilig Türk Dünyası Sosyal Bilimler Dergisi",
+      "homepageUrl": "https://bilig.yesevi.edu.tr/",
+      "issnPrint": "1301-0549",
+      "issnOnline": "2822-6348",
+      "subjectArea": "social_humanities",
+      "issuesPerYear": 4,
+      "publishedIssueCount": 119,
+      "publicationLanguages": ["Turkish", "English"]
+    },
+    "website": {
+      "aimsAndScopeUrl": "https://bilig.yesevi.edu.tr/hakkinda/amac-ve-kapsam",
+      "authorGuidelinesUrl": "https://bilig.yesevi.edu.tr/yazar-rehberi",
+      "publicationPolicyUrl": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/yayin-ilkeleri",
+      "feePolicyUrl": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/ucret-politikasi"
+    },
+    "editorialBoards": {
+      "editorialBoardUrl": "https://bilig.yesevi.edu.tr/dergi-kurullari"
+    },
+    "peerReview": {
+      "peerReviewPolicyUrl": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/yayin-ilkeleri",
+      "screensPlagiarism": true,
+      "plagiarismPolicyUrl": "https://bilig.yesevi.edu.tr/yazar-rehberi"
+    },
+    "ethics": {
+      "ethicsPolicyUrl": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/etik-ilkeler-ve-yayin-politikasi"
+    }
+  },
+  "expect": {
+    "homepageUrl": "pass",
+    "issnOnHomepage": "pass",
+    "peerReviewedStatement": ["pass", "warning"],
+    "publicationLanguageStated": ["fail", "warning"],
+    "issnOnline": ["pass", "warning"],
+    "issuesPerYear": "pass",
+    "aimsAndScopeUrl": "pass",
+    "authorGuidelinesUrl": "pass",
+    "publicationPolicyUrl": "pass",
+    "feePolicyUrl": "pass",
+    "editorialBoardUrl": ["pass", "warning"],
+    "peerReviewPolicyUrl": "pass",
+    "peerReviewProcessDetailed": ["pass", "warning"],
+    "plagiarismPolicyUrl": "pass",
+    "ethicsPolicyUrl": "pass"
+  }
+}

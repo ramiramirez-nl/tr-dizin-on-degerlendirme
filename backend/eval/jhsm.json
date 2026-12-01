@@ -1,0 +1,48 @@
+{
+  "name": "Journal of Health Sciences and Medicine (JHSM), health sciences, English only, fee-charging",
+  "note": "Provisional verdicts, written on 1 December 2026 from a reading of the live pages, not yet confirmed by an eval:live run. Covers patterns the AKÜ case does not: health sciences (ÖK 2 minimum of 3 issues), English-only pages, a homepage that states the publication language, and a separate price page that names a submission fee. A list allows several statuses. Fields not listed are not compared.",
+  "request": {
+    "language": "tr",
+    "identity": {
+      "journalTitle": "Journal of Health Sciences and Medicine",
+      "homepageUrl": "https://dergipark.org.tr/tr/pub/jhsm",
+      "issnOnline": "2636-8579",
+      "subjectArea": "health",
+      "issuesPerYear": 6,
+      "publishedIssueCount": 48,
+      "publicationLanguages": ["English"]
+    },
+    "website": {
+      "aimsAndScopeUrl": "https://dergipark.org.tr/tr/pub/jhsm",
+      "authorGuidelinesUrl": "https://dergipark.org.tr/tr/pub/jhsm/writing-rules",
+      "publicationPolicyUrl": "https://dergipark.org.tr/tr/pub/jhsm/policy",
+      "feePolicyUrl": "https://dergipark.org.tr/tr/pub/jhsm/price-policy"
+    },
+    "editorialBoards": {
+      "editorialBoardUrl": "https://dergipark.org.tr/tr/pub/jhsm/board"
+    },
+    "peerReview": {
+      "peerReviewPolicyUrl": "https://dergipark.org.tr/tr/pub/jhsm/writing-rules"
+    },
+    "ethics": {
+      "ethicsPolicyUrl": "https://dergipark.org.tr/tr/pub/jhsm/policy"
+    }
+  },
+  "expect": {
+    "homepageUrl": "pass",
+    "issnOnHomepage": "pass",
+    "peerReviewedStatement": "pass",
+    "publicationLanguageStated": "pass",
+    "issnOnline": ["pass", "warning"],
+    "issuesPerYear": "pass",
+    "publishedIssueCount": "pass",
+    "aimsAndScopeUrl": "pass",
+    "authorGuidelinesUrl": ["pass", "warning"],
+    "publicationPolicyUrl": "pass",
+    "feePolicyUrl": "pass",
+    "editorialBoardUrl": ["pass", "warning"],
+    "peerReviewPolicyUrl": "pass",
+    "peerReviewProcessDetailed": ["pass", "warning"],
+    "ethicsPolicyUrl": "pass"
+  }
+}

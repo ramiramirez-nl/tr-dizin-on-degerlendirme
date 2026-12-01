@@ -265,6 +265,7 @@ Keep files under 400 lines. Current structure:
 - `frontend/src/i18n/keys.test.ts` guards translation key parity between `en` and `tr`
 - Regression fixtures: raw pages of journals whose reports were disputed live in `backend/tests/fixtures/dergipark/` (see its README). `backend/tests/fixtures.test.ts` checks, without AI, that the passages sent to the AI still contain the proving sentences. Cases whose file is missing are skipped
 - Live golden set: `cd backend && npm run eval:live` runs the real validators (real scraping and AI) on the cases in `backend/eval/*.json` and compares verdicts. It costs AI calls and needs network access to the journal sites, so it runs by hand before changes to the scraper, passage selection or AI prompts, not in CI
+- `backend/tests/evalCases.test.ts` checks the golden set offline in CI: every case parses, names real fields, and the identity verdicts that need no network (ÖK 1, ÖK 2, missing ISSN) match. The set covers AKÜ (social, DergiPark), JHSM (health, English, fee), Politeknik (engineering, homepage gaps), bilig (own website) and one constructed fail case
 - E2E tests are not implemented yet (Playwright would be the natural choice)
 - `npm run typecheck && npm test` in both `backend/` and `frontend/`. CI runs both on push and pull request (`.github/workflows/ci.yml`).
 

@@ -82,5 +82,151 @@
     "mustContain": [
       "ücretsiz"
     ]
+  },
+  {
+    "name": "JHSM homepage: e-ISSN reaches the ISSN check",
+    "file": "jhsm-home.html",
+    "url": "https://dergipark.org.tr/tr/pub/jhsm",
+    "keywords": "homepageIssn",
+    "mustContain": [
+      "2636-8579"
+    ]
+  },
+  {
+    "name": "JHSM homepage: the stated language reaches the publication language check",
+    "file": "jhsm-home.html",
+    "url": "https://dergipark.org.tr/tr/pub/jhsm",
+    "keywords": "homepageLanguage",
+    "mustContain": [
+      "Language: English"
+    ]
+  },
+  {
+    "name": "JHSM price page: the submission fee amount reaches the fee check",
+    "file": "jhsm-price-policy.html",
+    "url": "https://dergipark.org.tr/tr/pub/jhsm/price-policy",
+    "keywords": "feePolicy",
+    "mustContain": [
+      "460 USD"
+    ]
+  },
+  {
+    "name": "JHSM author guide: the publication stages reach the review detail check",
+    "file": "jhsm-writing-rules.html",
+    "url": "https://dergipark.org.tr/tr/pub/jhsm/writing-rules",
+    "keywords": "peerReviewDetail",
+    "mustContain": [
+      "Initial Screening",
+      "Double-Blind Peer Review"
+    ]
+  },
+  {
+    "name": "JHSM policy page: COPE and ICMJE reach the ethics check",
+    "file": "jhsm-policy.html",
+    "url": "https://dergipark.org.tr/tr/pub/jhsm/policy",
+    "keywords": "ethics",
+    "mustContain": [
+      "COPE",
+      "ICMJE",
+      "Ethical Approval"
+    ]
+  },
+  {
+    "name": "Politeknik homepage: e-ISSN reaches the ISSN check",
+    "file": "politeknik-home.html",
+    "url": "https://dergipark.org.tr/tr/pub/politeknik",
+    "keywords": "homepageIssn",
+    "mustContain": [
+      "2147-9429"
+    ]
+  },
+  {
+    "name": "Politeknik policy page: fee rule reaches the fee check when no separate fee page is given",
+    "file": "politeknik-policy.html",
+    "url": "https://dergipark.org.tr/tr/pub/politeknik/policy",
+    "keywords": "feePolicy",
+    "mustContain": [
+      "herhangi bir ücret talep edilmemektedir"
+    ]
+  },
+  {
+    "name": "Politeknik policy page: blinding and deadlines reach the review detail check",
+    "file": "politeknik-policy.html",
+    "url": "https://dergipark.org.tr/tr/pub/politeknik/policy",
+    "keywords": "peerReviewDetail",
+    "mustContain": [
+      "çift kör",
+      "Hakemin Makaleyi Değerlendirme Süresi"
+    ]
+  },
+  {
+    "name": "Politeknik policy page: iThenticate reaches the plagiarism check",
+    "file": "politeknik-policy.html",
+    "url": "https://dergipark.org.tr/tr/pub/politeknik/policy",
+    "keywords": "plagiarism",
+    "mustContain": [
+      "iThenticate"
+    ]
+  },
+  {
+    "name": "Politeknik policy page: COPE and the role sections reach the ethics check",
+    "file": "politeknik-policy.html",
+    "url": "https://dergipark.org.tr/tr/pub/politeknik/policy",
+    "keywords": "ethics",
+    "mustContain": [
+      "COPE",
+      "Hakemlerin Görevleri",
+      "Yazar(lar)ın Görevleri"
+    ]
+  },
+  {
+    "name": "bilig homepage (own site): ISSN in the header reaches the ISSN check",
+    "file": "bilig-home.html",
+    "url": "https://bilig.yesevi.edu.tr/",
+    "keywords": "homepageIssn",
+    "mustContain": [
+      "1301-0549"
+    ]
+  },
+  {
+    "name": "bilig author guide (own site): APA and the similarity limit reach the guidelines check",
+    "file": "bilig-author-guide.html",
+    "url": "https://bilig.yesevi.edu.tr/yazar-rehberi",
+    "keywords": "authorGuidelines",
+    "mustContain": [
+      "APA Stil Kılavuzu",
+      "200 kelime"
+    ]
+  },
+  {
+    "name": "bilig fee page (own site): the no-fee rule reaches the fee check",
+    "file": "bilig-fee-policy.html",
+    "url": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/ucret-politikasi",
+    "keywords": "feePolicy",
+    "mustContain": [
+      "Hiçbir ad altında yazar veya kurumundan ücret alınmaz"
+    ]
+  },
+  {
+    "name": "bilig publication principles (own site): review steps reach the peer review check",
+    "file": "bilig-publication-principles.html",
+    "url": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/yayin-ilkeleri",
+    "keywords": "peerReview",
+    "mustContain": [
+      "uzman hakemlere",
+      "üçüncü bir hakeme"
+    ]
+  },
+  {
+    "name": "bilig ethics page (own site): collapsed role sections reach the ethics check",
+    "file": "bilig-ethics.html",
+    "url": "https://bilig.yesevi.edu.tr/ilkeler-ve-politikalar/etik-ilkeler-ve-yayin-politikasi",
+    "keywords": "ethics",
+    "mustContain": [
+      "COPE",
+      "Yazarların Sorumlulukları",
+      "Hakemlerin Sorumlulukları",
+      "Editörlerin ve Yayın Kurulu Üyelerinin Sorumlulukları"
+    ]
   }
 ]

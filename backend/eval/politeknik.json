@@ -1,0 +1,49 @@
+{
+  "name": "Politeknik Dergisi, engineering, Turkish pages, fee rule inside the policy page",
+  "note": "Provisional verdicts, written on 1 December 2026 from a reading of the live pages, not yet confirmed by an eval:live run. Covers an engineering journal (ÖK 2 minimum of 2 issues) whose DergiPark homepage shows the e-ISSN but neither the publication language nor a 'hakemli' statement, and whose policy page carries the fee rule, the review deadlines and iThenticate with no separate fee page. A list allows several statuses. Fields not listed are not compared.",
+  "request": {
+    "language": "tr",
+    "identity": {
+      "journalTitle": "Politeknik Dergisi",
+      "homepageUrl": "https://dergipark.org.tr/tr/pub/politeknik",
+      "issnOnline": "2147-9429",
+      "subjectArea": "engineering_science_vet",
+      "issuesPerYear": 6,
+      "publishedIssueCount": 110,
+      "publicationLanguages": ["Turkish", "English"]
+    },
+    "website": {
+      "aimsAndScopeUrl": "https://dergipark.org.tr/tr/pub/politeknik/aim-and-scope",
+      "authorGuidelinesUrl": "https://dergipark.org.tr/tr/pub/politeknik/writing-rules",
+      "publicationPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/policy"
+    },
+    "editorialBoards": {
+      "editorialBoardUrl": "https://dergipark.org.tr/tr/pub/politeknik/board"
+    },
+    "peerReview": {
+      "peerReviewPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/policy",
+      "screensPlagiarism": true,
+      "plagiarismPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/policy"
+    },
+    "ethics": {
+      "ethicsPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/policy"
+    }
+  },
+  "expect": {
+    "homepageUrl": "pass",
+    "issnOnHomepage": "pass",
+    "peerReviewedStatement": ["fail", "warning"],
+    "publicationLanguageStated": ["fail", "warning"],
+    "issnOnline": ["pass", "warning"],
+    "issuesPerYear": "pass",
+    "aimsAndScopeUrl": "pass",
+    "authorGuidelinesUrl": ["pass", "warning"],
+    "publicationPolicyUrl": "pass",
+    "feePolicyUrl": "pass",
+    "editorialBoardUrl": ["pass", "warning"],
+    "peerReviewPolicyUrl": "pass",
+    "peerReviewProcessDetailed": ["pass", "warning"],
+    "plagiarismPolicyUrl": "pass",
+    "ethicsPolicyUrl": "pass"
+  }
+}

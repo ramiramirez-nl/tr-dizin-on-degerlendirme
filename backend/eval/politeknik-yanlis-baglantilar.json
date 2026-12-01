@@ -1,0 +1,35 @@
+{
+  "name": "Politeknik Dergisi with wrong answers and wrong links (constructed fail case)",
+  "note": "Constructed negative case, 1 December 2026: the journal's real pages, but answers a careless applicant might give. Identity values break ÖK 1, 2 and 3 without any network call. The ethics and fee links point at the aims-and-scope page, which says nothing about either, so the AI checks should fail. Every status here comes from the wrong input, not from the journal. Not yet confirmed by an eval:live run.",
+  "request": {
+    "language": "tr",
+    "identity": {
+      "journalTitle": "Politeknik Dergisi",
+      "homepageUrl": "https://dergipark.org.tr/tr/pub/politeknik",
+      "subjectArea": "engineering_science_vet",
+      "issuesPerYear": 1,
+      "publishedIssueCount": 0,
+      "publicationLanguages": ["Turkish"]
+    },
+    "website": {
+      "aimsAndScopeUrl": "https://dergipark.org.tr/tr/pub/politeknik/aim-and-scope",
+      "authorGuidelinesUrl": "https://dergipark.org.tr/tr/pub/politeknik/writing-rules",
+      "publicationPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/policy",
+      "feePolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/aim-and-scope"
+    },
+    "peerReview": {
+      "peerReviewPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/policy"
+    },
+    "ethics": {
+      "ethicsPolicyUrl": "https://dergipark.org.tr/tr/pub/politeknik/aim-and-scope"
+    }
+  },
+  "expect": {
+    "issnOnline": "fail",
+    "issuesPerYear": "fail",
+    "publishedIssueCount": "fail",
+    "aimsAndScopeUrl": "pass",
+    "feePolicyUrl": "fail",
+    "ethicsPolicyUrl": "fail"
+  }
+}
