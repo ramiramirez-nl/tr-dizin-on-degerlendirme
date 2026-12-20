@@ -156,7 +156,7 @@ function App() {
   const [draftNotice, setDraftNotice] = useState(initialDraft !== null);
   const methods = useForm<FormData>({
     defaultValues: initialDraft ?? DEFAULT_VALUES,
-    mode: 'onBlur',
+    mode: 'onChange',
   });
   const accepted = methods.watch('agreement.acceptedCriteria');
   const stepper = useMultiStepForm(STEP_KEYS.length);

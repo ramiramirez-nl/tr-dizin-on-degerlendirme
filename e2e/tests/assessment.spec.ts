@@ -22,6 +22,7 @@ test.describe('assessment with the streamed report', () => {
     const body = sent.postDataJSON();
     expect(body.language).toBe('tr');
     expect(body.identity.publicationLanguages).toEqual(['Türkçe', 'İngilizce']);
+    expect(body.peerReview.hasRejectedArticleReport).toBe(true);
     expect(body).not.toHaveProperty('agreement');
 
     // Live progress: sections report one by one while ethics is still running.

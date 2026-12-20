@@ -49,7 +49,10 @@ export function StepIdentity() {
             <input
               className={inputCls}
               placeholder="1234-5678"
-              {...register('identity.issnPrint', { validate: issnRule })}
+              {...register('identity.issnPrint', {
+                validate: issnRule,
+                deps: ['identity.issnOnline'],
+              })}
             />
             <FieldError message={errors.identity?.issnPrint?.message} />
           </div>
