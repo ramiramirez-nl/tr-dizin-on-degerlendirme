@@ -76,6 +76,7 @@ export async function fillAllSteps(
     'peerReview.reportsKeptFiveYears',
     'peerReview.reportsShowScientificEvaluation',
     'peerReview.canUploadReviewReportsPdf',
+    'peerReview.hasRejectedArticleReport',
     'peerReview.screensPlagiarism',
   ]);
   await field(page, 'peerReview.plagiarismPolicyUrl').fill(`${JOURNAL}/policy`);
