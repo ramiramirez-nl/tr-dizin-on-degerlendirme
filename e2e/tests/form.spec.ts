@@ -21,11 +21,9 @@ test.describe('form navigation and validation', () => {
 
     await field(page, 'identity.homepageUrl').fill(JOURNAL);
     await field(page, 'identity.issnPrint').fill('2651-4117');
-    // Errors clear on blur (mode: 'onBlur'). Clicking "İleri" straight from the
-    // field removes the error lines on mousedown, the button moves up and the
-    // click is lost, so leave the field first. Real users hit the same thing.
-    await field(page, 'identity.issnPrint').blur();
-    await expect(page.getByText('1234-5678 biçiminde geçerli bir ISSN girin.')).toBeHidden();
+    // Regression: correcting a field and clicking Next
+    // directly must advance the form on the first click.
+    await expect(field(page, 'identity.issnPrint')).toBeFocused();
     await page.getByRole('button', { name: 'İleri', exact: true }).click();
     await expect(current).toContainText('Web Sitesi');
   });
